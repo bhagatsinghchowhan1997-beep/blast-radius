@@ -70,6 +70,7 @@ resource "aws_cloudwatch_composite_alarm" "burn" {
   alarm_name    = "${var.name}-slo-${each.key}-burn"
   alarm_rule    = "ALARM(\"${var.name}-burn-${each.key}-long\") AND ALARM(\"${var.name}-burn-${each.key}-short\")"
   alarm_actions = [aws_sns_topic.alerts.arn]
+  ok_actions = [aws_sns_topic.alerts.arn]
   depends_on    = [aws_cloudwatch_metric_alarm.burn_window]
 }
 
@@ -86,4 +87,5 @@ resource "aws_cloudwatch_metric_alarm" "latency" {
   comparison_operator = "GreaterThanThreshold"
   treat_missing_data  = "notBreaching"
   alarm_actions       = [aws_sns_topic.alerts.arn]
+  ok_actions = [aws_sns_topic.alerts.arn]
 }
